@@ -116,7 +116,5 @@ relevé vient de la banque. Personne ne retape rien.
   §5 du document de monétisation : le problème du jeton matériel doit être réglé
   *avant* l'achat, `CSC_LINK` ne fonctionnant pas avec un certificat OV moderne
   sur un exécuteur GitHub.
-* **La clé publique de licence n'est pas posée, et ne doit pas l'être avant la
-  fin des tests.** Le jour où elle entre dans une version publiée, l'essai de
-  trente jours se met à courir chez tous ceux qui l'installent, et vos testeurs
-  se retrouveraient bloqués au milieu de leur évaluation.
+* **Clora est gratuit depuis la phase 23** : le contrôle de licence est retiré,
+  il n'y a plus de clé à poser.

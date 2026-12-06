@@ -4,7 +4,7 @@
 
 Ce document décrit ce que Clora fait, du point de vue de la personne qui s'en
 sert. Il ne suppose aucune connaissance technique. Pour l'architecture, la
-sécurité et le modèle de licence, voir
+et la sécurité, voir
 [02-architecture-technique.md](02-architecture-technique.md).
 
 ---
@@ -24,10 +24,9 @@ compte à créer, pas d'abonnement mensuel. La comptabilité vit dans un fichier
 sur le disque de l'entreprise. Le seul appel sortant de l'application est la
 vérification quotidienne des mises à jour, et il se coupe dans les paramètres.
 
-**Il s'achète une fois.** Licence perpétuelle, avec une maintenance annuelle
-facultative qui donne droit aux versions publiées pendant qu'elle court. Le
-client qui cesse de payer la maintenance garde son logiciel et ses données pour
-toujours.
+**Il est gratuit.** Aucun prix, aucun essai, aucune clé à saisir, aucune limite
+de durée : Clora se télécharge et s'utilise librement, sur autant de postes que
+l'on veut.
 
 **Il est écrit pour le Canada.** TPS, TVQ, TVH, TVP selon la province du client ;
 factures bilingues ; registres exportés au format qu'attend l'Excel
@@ -349,7 +348,7 @@ Filtres par action, par auteur, par période.
 Identité de l'entreprise, logo, numéros de taxe, taux par défaut, conditions de
 paiement, instructions de paiement en français et en anglais, serveur d'envoi de
 courriels, relances automatiques, paiement en
-ligne, sauvegardes, restauration, gestion des comptes, activation de la licence.
+ligne, sauvegardes, restauration, gestion des comptes.
 
 **Clôture des périodes.** Une fois la déclaration de taxes produite, on
 verrouille la période qu'elle couvre : jusqu'à la date choisie, plus aucune
@@ -641,5 +640,6 @@ Au premier lancement, l'application demande de créer un compte administrateur.
 ---
 
 *Clora est un logiciel de Safehill Technologies. Le code source est consultable
-pour que les clients puissent vérifier ce que le logiciel fait de leurs données
-comptables ; cette visibilité ne constitue pas une licence d'utilisation.*
+pour que chacun puisse vérifier ce que le logiciel fait de ses données
+comptables. L'usage de l'installateur est gratuit ; le code source, lui, reste
+propriétaire (voir [LICENSE](../LICENSE)).*
