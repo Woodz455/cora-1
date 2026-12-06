@@ -1,7 +1,7 @@
 # Clora : état du projet
 
-*Ce qui a été fait, ce qui reste à faire. Arrêté au 13 novembre 2026,
-version 1.13.1.*
+*Ce qui a été fait, ce qui reste à faire. Arrêté au 6 décembre 2026,
+version 1.14.0.*
 
 ---
 
@@ -9,14 +9,14 @@ version 1.13.1.*
 
 | | |
 | --- | --- |
-| **Version publiée** | 1.13.1, le 13 novembre 2026 |
-| **Publications** | 22 versions livrées depuis le 24 juillet 2026 |
-| **Développement** | 116 commits, 54 demandes de fusion : 53 fusionnées, une rendue sans objet |
-| **Tests** | 490 depuis le retrait de la licence (505 dans la 1.13.1), tous au vert, exécutés à chaque fusion, plus trois essais de l'application de bureau, dont un qui pilote les écrans |
-| **Durée** | 16 semaines, du 24 juillet au 13 novembre 2026 |
+| **Version publiée** | 1.14.0, le 6 décembre 2026 |
+| **Publications** | 23 versions livrées depuis le 24 juillet 2026 |
+| **Développement** | 120 commits, 61 demandes de fusion : 56 fusionnées, quatre fermées sans fusion, deux propositions de Dependabot ouvertes |
+| **Tests** | 490, tous au vert (15 sont partis avec le contrôle de licence), exécutés à chaque fusion, plus trois essais de l'application de bureau, dont un qui pilote les écrans |
+| **Durée** | 19 semaines, du 24 juillet au 6 décembre 2026 |
 | **Langues** | Interface en français ou en anglais, au choix de chaque utilisateur |
 | **Site web** | Page Clora en ligne sur safehilltechnologies.ca, remise à jour le 27 septembre |
-| **Modèle** | Gratuit depuis la phase 23, non encore publiée : le contrôle de licence est retiré |
+| **Modèle** | Gratuit depuis la 1.14.0 : le contrôle de licence est retiré |
 
 **L'application est complète et livrable.** Ce qui manque avant de la diffuser
 n'est pas du code : c'est le retour des testeurs, le bouton de téléchargement sur
@@ -568,7 +568,7 @@ Vérifié dans la vraie application, et l'archive ouverte par un lecteur ZIP
 indépendant, noms accentués compris. 3 tests de plus.
 
 ### Phase 23 : Clora gratuit
-*6 décembre · pas encore publié*
+*6 décembre · publié en 1.14.0 · demandes de fusion #60 et #61*
 
 Après le bilan du 17 novembre, la décision est prise de ne pas vendre Clora :
 il devient gratuit, sans essai, sans clé et sans limite de durée.
@@ -695,8 +695,8 @@ jamais été observés sur une machine réelle :
 
 - **Le bandeau de mise à jour, cas positif.** Il n'a jamais été observé sur un
   vrai Windows : jusqu'à la 1.5.1, aucune version plus récente n'existait à
-  annoncer. La 1.13.1 en offre l'occasion sur toute installation restée en
-  1.13.0.
+  annoncer. La 1.14.0 en offre l'occasion sur toute installation restée en
+  1.13.1.
 - **Le redémarrage après restauration d'une sauvegarde.** Vérifié de bout en
   bout dans l'application de bureau sous Linux depuis la 1.9.1 : la restauration
   s'applique et l'application redémarre seule. Reste à le voir sous Windows.
@@ -786,12 +786,16 @@ ce qu'on perd :
 
 ## 8. Prochaine étape
 
-**Faire installer la 1.13.1 par les testeurs et écouter ce qu'ils disent.**
+**Faire installer la 1.14.0 par les testeurs, mettre le téléchargement sur le
+site, et compter qui s'en sert.**
 
-La prochaine version rendra Clora gratuit (phase 23). Pour les testeurs, rien
-ne change à l'usage : le contrôle de licence n'avait jamais été activé. Il
-faudra seulement mettre le bloc de téléchargement sur le site, à la place de
-« Bientôt disponible ».
+La 1.14.0 rend Clora gratuit. Pour les testeurs, rien ne change à l'usage : le
+contrôle de licence n'avait jamais été activé, et aucun écran qu'ils
+connaissent ne disparaît. Ceux qui restent en 1.13.1 devraient voir le bandeau
+de mise à jour : c'est l'occasion de l'observer enfin sur un vrai Windows
+(section 5). Il faut ensuite coller le bloc de téléchargement sur le site, à la
+place de « Bientôt disponible », et suivre le nombre de téléchargements et
+d'utilisateurs encore actifs après un mois.
 
 La 1.13.1 ajoute deux gestes à l'écran Rapports : les reçus de la période en
 une archive, et la clôture de la période depuis le rapport de taxes. Il faut
@@ -880,4 +884,4 @@ chez lui.
 ---
 
 *Document maintenu par Safehill Technologies. Dernière mise à jour :
-13 novembre 2026.*
+6 décembre 2026.*
