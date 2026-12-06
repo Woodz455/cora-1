@@ -15,7 +15,6 @@ const fs = require('fs');
 const os = require('os');
 
 const { versionCourante, estEmpaquetee } = require('./updateService.js');
-const { etatLicence } = require('./licenceService.js');
 const { lireReglages, lireProtection, etatDesSauvegardes, dossierParDefaut, memeChemin } = require('./backupService.js');
 const { coffreDisponible } = require('./secretStorage.js');
 const { isConfigured } = require('./emailService.js');
@@ -59,11 +58,6 @@ async function composerDiagnostic(db, comptesDb, entreprise = {}) {
   dire('Mémoire libre', `${Math.round(os.freemem() / 1048576)} Mo sur ${Math.round(os.totalmem() / 1048576)} Mo`);
   dire('Langue du système', Intl.DateTimeFormat().resolvedOptions().locale);
   dire('Fuseau', Intl.DateTimeFormat().resolvedOptions().timeZone);
-
-  titre('Licence');
-  const licence = await tenter(() => etatLicence(comptesDb), null);
-  dire('État', licence ? licence.etat : 'indisponible');
-  if (licence) dire('Utilisable', ouiNon(licence.utilisable));
 
   titre('Installation');
   dire('Dossiers d\'entreprise', await tenter(async () => (await comptesDb.get('SELECT COUNT(*) AS n FROM entreprises WHERE archive = 0')).n));

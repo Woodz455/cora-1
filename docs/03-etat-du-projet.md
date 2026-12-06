@@ -12,14 +12,15 @@ version 1.13.1.*
 | **Version publiée** | 1.13.1, le 13 novembre 2026 |
 | **Publications** | 22 versions livrées depuis le 24 juillet 2026 |
 | **Développement** | 116 commits, 54 demandes de fusion : 53 fusionnées, une rendue sans objet |
-| **Tests** | 505, tous au vert, exécutés à chaque fusion, plus trois essais de l'application de bureau, dont un qui pilote les écrans |
+| **Tests** | 490 depuis le retrait de la licence (505 dans la 1.13.1), tous au vert, exécutés à chaque fusion, plus trois essais de l'application de bureau, dont un qui pilote les écrans |
 | **Durée** | 16 semaines, du 24 juillet au 13 novembre 2026 |
 | **Langues** | Interface en français ou en anglais, au choix de chaque utilisateur |
 | **Site web** | Page Clora en ligne sur safehilltechnologies.ca, remise à jour le 27 septembre |
-| **Ventes** | Aucune : les tests utilisateurs sont en cours |
+| **Modèle** | Gratuit depuis la phase 23, non encore publiée : le contrôle de licence est retiré |
 
-**L'application est complète et livrable.** Ce qui manque avant de vendre n'est
-pas du code : c'est un certificat, une clé, et le retour des testeurs.
+**L'application est complète et livrable.** Ce qui manque avant de la diffuser
+n'est pas du code : c'est le retour des testeurs, le bouton de téléchargement sur
+le site et, idéalement, un certificat.
 
 ---
 
@@ -87,7 +88,8 @@ a corrigé ce qui, autrement, aurait fini par produire de faux chiffres.
 *23 au 30 août · publié en 1.5.0 · demandes de fusion #8, #9, #10*
 
 - **Licence perpétuelle et maintenance annuelle**, vérifiées hors ligne par
-  signature Ed25519.
+  signature Ed25519. Jamais activées, elles sont retirées en phase 23 : Clora
+  est désormais gratuit.
 - **Paiement des factures en ligne** par carte et par débit préautorisé, sans que
   l'argent transite jamais par Clora.
 - **Page de tarification** sur le site web.
@@ -565,6 +567,25 @@ Les deux petites suites que la phase 21 laissait ouvertes.
 Vérifié dans la vraie application, et l'archive ouverte par un lecteur ZIP
 indépendant, noms accentués compris. 3 tests de plus.
 
+### Phase 23 : Clora gratuit
+*6 décembre · pas encore publié*
+
+Après le bilan du 17 novembre, la décision est prise de ne pas vendre Clora :
+il devient gratuit, sans essai, sans clé et sans limite de durée.
+
+- **Le contrôle de licence est retiré**, avec tout ce qui le servait : le
+  service et sa route, l'intergiciel qui répondait 402, l'écran d'activation, la
+  section de Paramètres, le script d'émission des clés et la date de version
+  écrite à la compilation. Il n'avait jamais été activé.
+- **Le registre des comptes supprime sa table `licence`**, devenue sans usage.
+- **La licence du code** autorise désormais l'usage gratuit de l'installateur
+  par toute personne ou entreprise ; le code source reste propriétaire.
+- **Le bloc de téléchargement du site** annonce Clora gratuit ; le bloc de
+  tarification est retiré.
+
+Les 15 tests du contrôle de licence partent avec lui : 490 tests, tous au vert,
+et les trois essais de l'application de bureau passent.
+
 ### En parallèle : le site web
 *Dépôt `safehill-web1`*
 
@@ -578,36 +599,28 @@ indépendant, noms accentués compris. 3 tests de plus.
 
 ---
 
-## 3. Ce qui reste à faire avant de vendre
+## 3. Ce qui reste à faire avant de diffuser
 
-Ces trois points bloquent la première vente. Aucun n'est du développement.
+Clora est gratuit (phase 23) : il n'y a plus de vente à préparer, ni clé de
+licence à poser. Restent trois points, dont aucun n'est du développement.
 
 ### 3.1 Terminer les tests utilisateurs
 **En cours. C'est l'étape actuelle.**
 
-Faire installer Clora par des clients potentiels et recueillir leurs retours.
-Rien d'autre ne devrait être décidé avant.
+Faire installer Clora par des utilisateurs réels et recueillir leurs retours.
+Il manque une donnée que rien ne consigne encore : combien de testeurs s'en
+servent chaque semaine.
 
-### 3.2 Poser la clé publique de licence
-**À faire à la fin des tests, pas avant.**
-
-Tant que `CLE_PUBLIQUE` est vide, le contrôle de licence est inerte : ni essai,
-ni expiration. **Le jour où la clé entre dans une version publiée, l'essai de
-trente jours se met à courir chez tous ceux qui l'installent**, et vos testeurs se
-retrouveraient bloqués au milieu de leur évaluation.
-
-La marche à suivre :
-
-1. `node scripts/generer-licence.js --nouvelle-paire` **sur votre machine**.
-2. Sauvegarder `clef-privee-licence.pem` ailleurs que sur le disque de travail.
-   La perdre, c'est ne plus pouvoir émettre ni renouveler aucune licence.
-3. Publier une version portant la clé publique.
+### 3.2 Mettre le téléchargement sur le site
+La page Clora de safehilltechnologies.ca dit « Bientôt disponible ». Le bloc
+`docs/telechargement-site-web.html`, qui annonce Clora gratuit, se colle à sa
+place ; son bouton sert toujours la dernière version.
 
 ### 3.3 Acheter un certificat de signature de code
-**Facultatif, mais l'avertissement Windows coûte des ventes.**
+**Facultatif, mais l'avertissement Windows fait fuir des utilisateurs.**
 
 Sans certificat, Windows affiche « Windows a protégé votre ordinateur » à chaque
-installation. Rien n'est cassé, mais un prospect qui découvre le produit peut
+installation. Rien n'est cassé, mais une personne qui découvre le logiciel peut
 s'arrêter là.
 
 **Un piège à régler avant l'achat :** depuis juin 2023, la clé privée d'un
@@ -625,10 +638,6 @@ lendemain : la réputation se construit avec les téléchargements. Depuis 2024,
 Microsoft traite de la même façon les certificats de validation
 d'organisation et les certificats EV, plus chers : payer un EV n'écarte plus
 l'avertissement d'emblée.
-
-> **Un certificat de signature ne crée aucun numéro de licence par client.** Il
-> signe le fichier `.exe`, une fois, pour tout le monde. Les numéros de licence
-> par client relèvent du mécanisme décrit au §3.2, qui est déjà écrit et testé.
 
 ---
 
@@ -749,13 +758,6 @@ un binaire dont l'origine n'est vérifiée par rien. Sur un logiciel qui détien
 comptabilité d'une entreprise, ce n'est pas acceptable. Redeviendra envisageable
 le jour où un certificat existe.
 
-### Le verrouillage strict des licences
-Une clé peut être partagée, l'essai se réinitialise en supprimant un fichier, le
-paquet est ouvrable. **C'est le bon compromis** : la fraude marginale coûte moins
-cher que l'infrastructure et la friction qu'un vrai verrou imposerait aux clients
-honnêtes, et un verrou en ligne trahirait l'argument « rien ne sort de votre
-poste ».
-
 ### Le multi-entreprise par colonne
 Une colonne `entreprise_id` aurait imposé de filtrer 81 requêtes. Un seul `WHERE`
 oublié aurait montré les factures d'un client à un autre. Un fichier par dossier
@@ -776,17 +778,20 @@ ce qu'on perd :
    l'absence d'une route.
 4. **Un fichier de base par dossier d'entreprise.**
 5. **Aucun appel sortant, sauf la vérification de version**, et elle se coupe.
-6. **La clé privée de licence n'existe que sur la machine de l'éditeur**, et deux
-   tests vérifient son absence du paquet livré.
-7. **L'argent ne transite jamais par Clora.** Être intermédiaire de paiement
+6. **L'argent ne transite jamais par Clora.** Être intermédiaire de paiement
    relèverait d'un tout autre régime réglementaire.
-8. **La compilation a lieu sous Windows**, parce que `sqlite3` est natif.
+7. **La compilation a lieu sous Windows**, parce que `sqlite3` est natif.
 
 ---
 
 ## 8. Prochaine étape
 
 **Faire installer la 1.13.1 par les testeurs et écouter ce qu'ils disent.**
+
+La prochaine version rendra Clora gratuit (phase 23). Pour les testeurs, rien
+ne change à l'usage : le contrôle de licence n'avait jamais été activé. Il
+faudra seulement mettre le bloc de téléchargement sur le site, à la place de
+« Bientôt disponible ».
 
 La 1.13.1 ajoute deux gestes à l'écran Rapports : les reçus de la période en
 une archive, et la clôture de la période depuis le rapport de taxes. Il faut
@@ -838,15 +843,15 @@ assez tôt sur leur machine, la visite guidée les aide-t-elle ou est-elle de
 trop, et les premiers pas sont-ils désormais remarqués.
 
 Leurs trois premières demandes sont livrées : le compte rendu de la période, le
-profil du dossier, et le sérieux du design. Le reste (la clé de licence, le
-certificat, les améliorations du rapprochement bancaire) attend la suite de ce
+profil du dossier, et le sérieux du design. Le reste (le certificat, les
+améliorations du rapprochement bancaire) attend la suite de ce
 retour, et devrait être priorisé par lui.
 
 **Côté développement**, les deux protections décidées après le point sécurité
 sont livrées en 1.10.0, et les défauts de la vérification d'ensemble corrigés en
 1.10.1. Restent, dans l'ordre : le certificat de signature, puis les mises à
-jour automatiques qu'il rendra possibles ; la relecture juridique et comptable ;
-la clé de licence à la fin des tests. Ce que la vérification a relevé sans le
+jour automatiques qu'il rendra possibles ; la relecture juridique et comptable.
+Ce que la vérification a relevé sans le
 corriger attend une décision, point par point (section 4). Le passage à
 Electron 45 est fait, éprouvé sous Windows et livré en 1.11.0. Le premier lot
 relevé par la vérification d'ensemble, traçabilité et durcissement, est livré

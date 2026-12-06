@@ -77,7 +77,6 @@ function Settings({ ancre, naviguer, renommerDossier }) {
   const [releveEnCours, setReleveEnCours] = useState(false);
   const [enSouffrance, setEnSouffrance] = useState([]);
 
-  const [licence, setLicence] = useState(null);
   const [tauxKm, setTauxKm] = useState([]);
   // Aucune valeur n'est proposée d'office : l'ARC révise ces taux chaque année,
   // et un chiffre inscrit ici par le logiciel serait pris pour argent comptant
@@ -265,7 +264,6 @@ function Settings({ ancre, naviguer, renommerDossier }) {
     api.get('/api/paiements-en-ligne/en-souffrance')
       .then((r) => setEnSouffrance(r.encaissements || []))
       .catch(() => setEnSouffrance([]));
-    api.get('/api/licence').then(setLicence).catch(() => setLicence(null));
     api.get('/api/demarrage').then(setDemarrage).catch(() => setDemarrage(null));
     api.get('/api/auth/check').then((s) => setRecuperationLe(s.recuperation_le || null)).catch(() => {});
     api.get('/api/settings/taux-kilometriques').then(setTauxKm).catch(() => setTauxKm([]));
@@ -1237,33 +1235,6 @@ function Settings({ ancre, naviguer, renommerDossier }) {
             </details>
           )}
         </div>
-
-        {/* La section n'apparaît que si l'éditeur a configuré une clé publique :
-            sur une version dont le contrôle est inerte, parler de licence
-            n'apprendrait rien et inquiéterait pour rien. */}
-        {licence && licence.etat !== 'desactive' && (
-          <div>
-            <h3 style={{ margin: '0 0 16px 0', borderBottom: '1px solid var(--glass-border)', paddingBottom: '8px' }}>
-              {t('Licence')}
-            </h3>
-            {licence.etat === 'activee' ? (
-              <>
-                <p style={{ margin: '0 0 .4rem' }}>
-                  {t('Licence au nom de ')}<strong>{licence.titulaire}</strong>.
-                </p>
-                <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', margin: 0 }}>
-                  {t("Maintenance jusqu'au ")}<strong>{licence.maintenance_jusqu_au}</strong>
-                  {t('. Passé cette date, Clora continue de fonctionner\u00a0: seules les versions publiées ensuite '
-                    + 'ne pourront plus être installées.')}
-                </p>
-              </>
-            ) : (
-              <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', margin: 0 }}>
-                {t("Version d'essai : ")}<strong>{tp(licence.jours_restants, '{n} jour(s)', '{n} jour(s)|pluriel')}</strong>{tp(licence.jours_restants, ' restant(s).', ' restant(s).|pluriel')}
-              </p>
-            )}
-          </div>
-        )}
 
         <div>
           <h3 style={{ margin: '0 0 16px 0', borderBottom: '1px solid var(--glass-border)', paddingBottom: '8px' }}>

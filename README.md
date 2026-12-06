@@ -133,55 +133,18 @@ ne pouvait donc configurer l'envoi de courriels.
 `.env`, `.jwt-secret` et `database.sqlite` ne sont pas versionnés : ils
 contiennent des secrets et les données réelles de l'entreprise.
 
-## Licence et maintenance
+## Gratuit
 
-Clora se vend en **licence perpétuelle** avec une **maintenance annuelle
-facultative**. Le client achète une fois et garde son logiciel pour toujours ;
-la maintenance lui donne les versions publiées pendant qu'elle court.
+Clora est **gratuit** : aucun prix, aucun essai, aucune clé à saisir, aucune
+limite de durée. L'installateur se télécharge et s'utilise librement, sur autant
+de postes que l'on veut. Le code source, lui, reste propriétaire : voir
+[LICENSE](LICENSE).
 
-Une clé est un message signé en Ed25519. L'application embarque la clé
-**publique** et vérifie la signature sur place : aucun serveur, aucun appel
-sortant, et l'activation fonctionne hors ligne.
-
-### La règle
-
-Chaque version publiée porte sa date (`build-info.json`, écrit à la
-compilation). Si cette date dépasse l'échéance de maintenance d'une clé, **cette
-version-là** refuse de s'activer, mais toute version antérieure continue de
-fonctionner indéfiniment. Le client qui cesse de payer garde son logiciel et ses
-données ; il ne reçoit simplement plus les nouveautés.
-
-### Mise en service, une seule fois
-
-```bash
-node scripts/generer-licence.js --nouvelle-paire
-```
-
-Écrit `clef-privee-licence.pem`, **jamais versionnée**, et renseigne
-`licencePublique.js`, qui l'est. Sauvegardez la clé privée ailleurs que sur
-votre disque de travail : la perdre, c'est ne plus pouvoir émettre ni renouveler
-aucune licence.
-
-Tant que `CLE_PUBLIQUE` est vide, **le contrôle est inerte** : ni essai, ni
-expiration. Une version compilée avant que la paire n'existe ne se verrouille
-pas d'elle-même.
-
-### À chaque vente
-
-```bash
-node scripts/generer-licence.js --titulaire "Plomberie Tremblay" \
-  --courriel marc@tremblay.ca --mois 12
-```
-
-Affiche la clé à transmettre. Le client la colle dans l'écran d'activation.
-
-### Ce que ce mécanisme ne fait pas
-
-Une clé peut être partagée entre plusieurs postes ; sans serveur, rien ne
-l'empêche. Supprimer `comptes.sqlite` réinitialise l'essai. Le paquet est
-ouvrable. **C'est le bon compromis** : la fraude marginale coûte moins cher que
-l'infrastructure et la friction qu'un vrai verrou imposerait aux clients
-honnêtes.
+Un contrôle de licence par clé signée a existé jusqu'à la 1.13.1 sans jamais
+être activé, faute de clé publique. Il a été retiré avec tout ce qui le servait :
+l'écran d'activation, le script d'émission des clés, la date de version écrite
+à la compilation. Le registre des comptes supprime au passage sa table, devenue
+sans usage.
 
 ## Rôles
 
@@ -257,8 +220,7 @@ Chaque utilisateur travaille en français ou en anglais, au choix, et toute
 l'interface le suit : écrans, fenêtres, messages du serveur, montants
 (« 1 149,75 $ » ou « $1,149.75 »), compte rendu de la période et registres CSV.
 Le sélecteur FR | EN figure sur l'écran de premier lancement, sur l'écran de
-connexion, sur l'écran d'activation de licence et dans l'en-tête de
-l'application.
+connexion et dans l'en-tête de l'application.
 
 **La langue appartient au compte** (`users.langue`, dans le registre des
 comptes partagé par tous les dossiers) : elle suit l'utilisateur d'un poste à
@@ -312,7 +274,6 @@ dbUtils.js         Transactions sérialisées et réentrantes
 validators.js      Validation des données entrantes
 rateLimit.js       Limitation des tentatives de connexion
 scheduler.js       Passage horaire : factures récurrentes et relances dues
-licenceService.js  Vérification Ed25519 des clés, essai, maintenance
 kilometrageService.js  Indemnité kilométrique : paliers et recalcul de l'année
 companyStore.js    Registre des dossiers d'entreprise et comptes partagés
 bankService.js     Rapprochement bancaire et imputation des dépôts

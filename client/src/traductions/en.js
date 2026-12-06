@@ -986,19 +986,7 @@ export default {
   'mode': 'Mode',
   'session': 'Session',
 
-  // --- Licence -----------------------------------------------------------------
-  'Cette version dépasse votre maintenance': 'This version is beyond your maintenance',
-  "Votre période d'essai est terminée": 'Your trial period has ended',
-  "Votre licence couvre la maintenance jusqu'au ": 'Your licence covers maintenance until ',
-  ', et cette version date du ': ', and this version is dated ',
-  '. Renouvelez la maintenance pour continuer ici, ou réinstallez une version antérieure : ':
-    '. Renew your maintenance to continue here, or reinstall an earlier version: ',
-  'votre licence y reste valable pour toujours.': 'your licence stays valid there forever.',
-  'Saisissez votre clé de licence pour continuer.': 'Enter your licence key to continue.',
-  "Vos factures, vos clients et vos écritures sont intacts, à leur place habituelle. Rien n'a été effacé ni verrouillé.":
-    'Your invoices, clients and entries are intact, in their usual place. Nothing has been deleted or locked.',
-  'Clé de licence': 'Licence key',
-  'Collez la clé reçue par courriel, en entier.': 'Paste the whole key you received by email.',
+  // --- Divers ---------------------------------------------------------------
   'Vérification…': 'Checking…',
 
   // --- Paramètres --------------------------------------------------------------
@@ -1145,16 +1133,6 @@ export default {
   '{n} autres sauvegardes dans ce dossier de destination': '{n} other backups in this destination folder',
   "Elles viennent d'un autre dossier d'entreprise, d'un autre ordinateur ou d'une version antérieure à la 1.9.1. Avant toute restauration, Clora vous montre ce qu'elles contiennent.":
     'They come from another company file, another computer, or a version before 1.9.1. Before any restore, Clora shows you what they contain.',
-  'Licence': 'Licence',
-  'Licence au nom de ': 'Licensed to ',
-  "Maintenance jusqu'au ": 'Maintenance until ',
-  '. Passé cette date, Clora continue de fonctionner : seules les versions publiées ensuite ne pourront plus être installées.':
-    '. After that date, Clora keeps working: only versions released later can no longer be installed.',
-  "Version d'essai : ": 'Trial version: ',
-  '{n} jour(s)': '{n} day',
-  '{n} jour(s)|pluriel': '{n} days',
-  ' restant(s).': ' left.',
-  ' restant(s).|pluriel': ' left.',
   'Nécessaire pour transmettre vos factures et vos devis depuis Clora, et pour les relances automatiques. Ces renseignements vous sont fournis par votre service de messagerie.':
     'Needed to send your invoices and quotes from Clora, and for automatic reminders. Your email provider gives you these details.',
   "Serveur d'envoi (SMTP)": 'Outgoing server (SMTP)',

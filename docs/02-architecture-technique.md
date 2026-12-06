@@ -1,9 +1,8 @@
-# Clora : architecture, sécurité et licence
+# Clora : architecture et sécurité
 
 *Document technique. Version 1.13.1, novembre 2026.*
 
-Ce document décrit comment Clora est construit, ce qui protège les données, et
-comment fonctionne le modèle de licence. Pour la description fonctionnelle, voir
+Ce document décrit comment Clora est construit et ce qui protège les données. Pour la description fonctionnelle, voir
 [01-presentation-fonctionnelle.md](01-presentation-fonctionnelle.md).
 
 ---
@@ -118,7 +117,6 @@ validators.js      Validation des données entrantes
 rateLimit.js       Limitation des tentatives de connexion
 authMiddleware.js  Vérification du jeton et contraintes de rôle
 scheduler.js       Passage horaire : abonnements, relances, Stripe, sauvegardes
-licenceService.js  Vérification Ed25519 des clés, essai, maintenance
 kilometrageService.js  Indemnité kilométrique : paliers et recalcul de l'année
 secretStorage.js   Chiffrement des secrets au repos
 verrouillage.js    Date de verrouillage des périodes, tenue par des déclencheurs SQLite
@@ -129,11 +127,11 @@ chiffrementSauvegardes.js  Format chiffré des sauvegardes (AES-256-GCM)
 codesSecours.js    Clé des sauvegardes et code de récupération (base 32 de Crockford)
 companyStore.js    Registre des dossiers d'entreprise et comptes partagés
 traductionServeur.js  Messages du serveur traduits en anglais à la sortie
-*Service.js        Logique métier par domaine (22 services)
-routes/            23 modules de points d'entrée HTTP
-client/src/        Interface React (38 composants, 15 crochets et modules,
+*Service.js        Logique métier par domaine (21 services)
+routes/            22 modules de points d'entrée HTTP
+client/src/        Interface React (37 composants, 15 crochets et modules,
                    dictionnaire anglais dans traductions/en.js)
-tests/             41 fichiers, 505 tests, et trois essais de bout en bout dans e2e/
+tests/             40 fichiers, 490 tests, et trois essais de bout en bout dans e2e/
 ```
 
 Le découpage est strict : **`server.js` ne fait que câbler**. Il ne contient
@@ -150,16 +148,13 @@ L'ordre est significatif et chaque position est justifiée :
                             la langue de l'interface, connexion comprise
 3. express.json             1 Mo, ou 25 Mo pour courriel et import
 4. cookieParser
-5. /api/licence             AVANT le contrôle de licence : sinon, un essai
-                            expiré empêcherait de saisir la clé qui le débloque
-6. licenceMiddleware        402 si l'installation n'est plus utilisable
-7. /api/auth                AVANT l'authentification, évidemment
-8. authMiddleware           401 sans jeton valide
-9. dossierMiddleware        Ouvre le dossier de la session, résout le rôle
-10. Les 20 routeurs métier  Chacun avec ses contraintes de rôle
-11. apiNotFound             Une route d'API inconnue répond en JSON
-12. Fichiers statiques      L'interface React compilée
-13. errorHandler
+5. /api/auth                AVANT l'authentification, évidemment
+6. authMiddleware           401 sans jeton valide
+7. dossierMiddleware        Ouvre le dossier de la session, résout le rôle
+8. Les 20 routeurs métier   Chacun avec ses contraintes de rôle
+9. apiNotFound              Une route d'API inconnue répond en JSON
+10. Fichiers statiques      L'interface React compilée
+11. errorHandler
 ```
 
 ### La langue de l'interface
@@ -559,101 +554,27 @@ de sécurité.
 | **Le binaire n'est pas signé** | Windows affiche un avertissement SmartScreen à l'installation. Aucun certificat de signature de code n'a encore été acheté |
 | **La base n'est pas chiffrée au repos** | Seuls les secrets le sont, et les sauvegardes (reçus compris) quand la protection est activée. Les reçus rangés à côté de la base ne le sont pas non plus. Quelqu'un qui a accès au disque de l'ordinateur a accès à la comptabilité : c'est le modèle d'un logiciel de bureau mono-poste |
 | **Protection des sauvegardes facultative** | Elle s'active dans Paramètres, et le tableau des premiers pas la propose. Les copies antérieures à la 1.9.1, dont on ignore le dossier, ne sont jamais chiffrées d'office : l'utilisateur les supprime lui-même |
-| **La clé de licence est partageable** | Sans serveur, rien n'empêche de la donner à un tiers |
-| **L'essai se réinitialise** | Supprimer `comptes.sqlite` remet le compteur à zéro |
 | **Le paquet est ouvrable** | Une archive `asar` n'est pas un coffre-fort |
 | **Modèle de confiance** | Clora fait confiance au compte Windows qui l'exécute. Il ne protège pas contre un administrateur local hostile |
 
-Ces limites sont assumées : la fraude marginale coûte moins cher que
-l'infrastructure et la friction qu'un vrai verrou imposerait aux clients
-honnêtes.
+Ces limites sont assumées : ce sont celles d'un logiciel de bureau mono-poste.
 
 ---
 
-## 6. Licence et maintenance
+## 6. Gratuité
 
-### Le modèle commercial
+Clora est gratuit : aucun contrôle ne s'interpose entre l'installation et
+l'usage. Il n'y a ni essai, ni clé, ni date d'expiration, ni rien à vérifier au
+démarrage.
 
-**Licence perpétuelle** avec **maintenance annuelle facultative**. Le client
-achète une fois et garde son logiciel pour toujours ; la maintenance lui donne
-les versions publiées pendant qu'elle court.
-
-### Le mécanisme
-
-Une clé de licence est un **message signé en Ed25519**. L'application embarque la
-clé **publique** et vérifie la signature sur place. La clé privée ne quitte
-jamais la machine de l'éditeur.
-
-Conséquences, toutes voulues :
-
-- aucun serveur à bâtir, à payer ni à surveiller ;
-- **aucun appel sortant** : l'argument « vos données ne partent pas » reste vrai,
-  ce qui compte sur un logiciel comptable ;
-- l'activation fonctionne **hors ligne**, sur un chantier ou dans un sous-sol.
-
-Format d'une clé : `CLORA-<charge utile base64url>.<signature base64url>`. Le
-préfixe permet à une chaîne collée par erreur de se reconnaître.
-
-### La règle qui rend le modèle applicable
-
-**Chaque version publiée porte sa date de compilation**, écrite dans
-`build-info.json` par le workflow de publication. Si cette date dépasse
-l'échéance de maintenance d'une clé, **cette version-là** refuse de s'activer,
-mais toute version antérieure continue de fonctionner indéfiniment.
-
-Le client qui cesse de payer garde son logiciel et ses données ; il ne reçoit
-simplement plus les nouveautés. **Rien à bloquer, rien à reprendre.**
-
-Sans ce fichier, l'application retomberait sur la date du jour et aucune clé ne
-serait jamais refusée.
-
-### Les états d'une installation
-
-| État | Signification |
-| --- | --- |
-| `desactive` | Aucune clé publique configurée : le contrôle est inerte |
-| `essai` | Période d'essai en cours (30 jours) |
-| `activee` | Clé valide, maintenance couvrant cette version |
-| `essai_expire` | Essai terminé, aucune clé saisie |
-| `maintenance_expiree` | Clé valide, mais la maintenance ne couvre pas cette version |
-
-Quand l'installation n'est plus utilisable, l'API répond **402**, et le refus
-est placé **avant** l'authentification, car il n'y a pas lieu de se connecter
-sans licence valable. Les routes de licence, elles, restent accessibles sans
-session : exiger d'être connecté pour saisir une clé enfermerait l'utilisateur
-dehors.
-
-### Émettre les clés
-
-Une seule fois, pour créer la paire :
-
-```bash
-node scripts/generer-licence.js --nouvelle-paire
-```
-
-Écrit `clef-privee-licence.pem`, **jamais versionnée**, et renseigne
-`licencePublique.js`, qui l'est.
-
-À chaque vente :
-
-```bash
-node scripts/generer-licence.js --titulaire "Plomberie Tremblay" \
-  --courriel marc@tremblay.ca --mois 12
-```
-
-> **La clé privée ne doit exister que sur la machine de l'éditeur.** Elle est
-> exclue du dépôt par `.gitignore`, exclue du paquet livré par la configuration
-> de compilation (`!scripts/**`, `!*.pem`), et **deux tests vérifient cette
-> exclusion sur le paquet réellement produit** plutôt que de s'en remettre à une
-> relecture de la configuration. La perdre, c'est ne plus pouvoir émettre ni
-> renouveler aucune licence.
-
-### État actuel
-
-`CLE_PUBLIQUE` est **vide**. Le contrôle est donc inerte : ni essai, ni
-expiration. C'est délibéré pendant la période de tests utilisateurs : le jour où
-la clé entre dans une version publiée, l'essai de trente jours se met à courir
-chez tous ceux qui l'installent.
+Jusqu'à la 1.13.1, un contrôle de licence existait : une clé signée en Ed25519,
+vérifiée hors ligne, avec un essai de trente jours et une maintenance annuelle.
+Il n'a jamais été activé, sa clé publique étant restée vide pendant les tests
+utilisateurs. Il a été retiré entièrement : le service et sa route,
+l'intergiciel qui répondait 402, l'écran d'activation, la section de
+Paramètres, le script d'émission des clés et la date de version écrite à la
+compilation (`build-info.json`). Le registre des comptes supprime au passage la
+table `licence`, devenue sans usage (`DROP TABLE IF EXISTS`, au démarrage).
 
 ---
 
@@ -804,7 +725,7 @@ facture émise), donc une vérification fréquente est sans risque.
 
 ## 10. Tests et intégration continue
 
-**505 tests**, exécutés par `node --test`. Répartition :
+**490 tests**, exécutés par `node --test`. Répartition :
 
 | Domaine | Tests |
 | --- | --- |
@@ -821,7 +742,6 @@ facture émise), donc une vérification fréquente est sans risque.
 | Notes de crédit | 17 |
 | Envoi de courriels | 16 |
 | Compte rendu de gestion | 16 |
-| Licence et maintenance | 15 |
 | Exports CSV | 18 |
 | Conditions de paiement | 15 |
 | Journal d'audit | 16 |
@@ -940,9 +860,8 @@ produirait un installateur inutilisable.
 `.github/workflows/release.yml`, déclenché par une étiquette `v*` :
 
 1. `npm ci` sous Windows : c'est cette étape qui récupère le bon binaire ;
-2. écriture de `build-info.json` : date du jour et version tirée de l'étiquette ;
-3. `npm run build` : compilation de l'interface, puis `electron-builder` ;
-4. dépôt de l'installateur sur la page des publications, en **deux exemplaires** :
+2. `npm run build` : compilation de l'interface, puis `electron-builder` ;
+3. dépôt de l'installateur sur la page des publications, en **deux exemplaires** :
    `Clora-Installateur-<version>.exe` et une copie sous le nom fixe
    `Clora-Installateur.exe`.
 
@@ -992,7 +911,7 @@ que le code écrit déjà dans la console, où aucun secret n'est consigné.
 
 **Le diagnostic** (`diagnosticService.js`, `GET /api/diagnostic`, réservé à
 l'administrateur, bouton dans Paramètres). Un fichier texte que l'utilisateur
-télécharge et transmet lui-même : version, système, licence, décomptes des
+télécharge et transmet lui-même : version, système, décomptes des
 tables, intégrité de la base, état des sauvegardes, services configurés et fin
 du journal. Aucune donnée comptable, aucun nom de client, aucun secret ; un
 test le vérifie.
