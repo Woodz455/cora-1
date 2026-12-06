@@ -27,8 +27,10 @@ Sauf autorisation écrite préalable de Safehill, il est interdit :
 USAGE AUTORISÉ
 
 L'installateur publié sur la page des versions du dépôt peut être téléchargé,
-installé et utilisé par les clients de Safehill, dans les conditions convenues
-avec Safehill.
+installé et utilisé gratuitement par toute personne ou entreprise, sur autant
+d'ordinateurs qu'elle le souhaite, sans limite de durée. Cette gratuité porte
+sur l'usage du logiciel ; elle ne lève aucune des restrictions qui précèdent
+sur le code source.
 
 Les données saisies dans le logiciel — factures, clients, écritures — sont la
 propriété exclusive de son utilisateur. Elles résident dans une base SQLite

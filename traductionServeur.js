@@ -38,12 +38,6 @@ const EXACTS = new Map([
     'This company file does not exist or you do not have access to it.'],
   ["Le nom de l'entreprise est requis.", 'The business name is required.'],
 
-  // Licence
-  ['Saisissez votre clé de licence.', 'Enter your licence key.'],
-  ["Votre période d'essai est terminée.", 'Your trial period has ended.'],
-  ['La maintenance de votre licence ne couvre pas cette version de Clora.',
-    'Your licence maintenance does not cover this version of Clora.'],
-
   // Générique
   ['Erreur interne du serveur.', 'Internal server error.'],
 
@@ -288,12 +282,7 @@ const EXACTS = new Map([
   ["ce dossier n'a pas de paramètres", 'this company file has no settings'],
   ['Les relances automatiques sont désactivées dans les paramètres.', 'Automatic reminders are turned off in the settings.'],
 
-  // Licence et dossier
-  ["Aucune clé publique n'est configurée.", 'No public key is configured.'],
-  ["Cette clé n'a pas le format attendu.", 'This key does not have the expected format.'],
-  ['Cette clé est incomplète.', 'This key is incomplete.'],
-  ["Cette clé n'est pas authentique.", 'This key is not genuine.'],
-  ['Cette clé est illisible.', 'This key cannot be read.'],
+  // Dossier
   ["Aucun dossier d'entreprise n'est ouvert pour cette requête.", 'No company file is open for this request.'],
 
   // Verrouillage des périodes

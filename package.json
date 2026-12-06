@@ -30,7 +30,6 @@
       "*.js",
       "routes/**/*.js",
       "package.json",
-      "build-info.json",
       "LICENCES-TIERCES.txt",
       "client/dist/**/*",
       "!reset_data.js",
@@ -39,8 +38,7 @@
       "!.env",
       "!.jwt-secret",
       "!scripts/**",
-      "!*.pem",
-      "!clef-privee-licence.pem"
+      "!*.pem"
     ],
     "extraResources": [
       {
