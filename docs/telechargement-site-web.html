@@ -10,6 +10,12 @@
   le <style> est inclus dans le bloc et toutes les classes sont préfixées
   « clora- » pour ne rien heurter dans vos feuilles existantes.
 
+  Clora est gratuit : le bloc le dit dès le titre, et n'annonce ni prix, ni
+  essai, ni carte de crédit. Tant que la clé publique de licence reste vide
+  (licencePublique.js), le logiciel n'a aucune limite de durée, ce qui rend
+  cette promesse vraie. Le jour où une clé serait posée, ce texte deviendrait
+  faux : il faudrait le revoir en même temps.
+
   L'adresse du bouton est permanente : GitHub redirige
   /releases/latest/download/Clora-Installateur.exe vers la dernière version
   publiée. Vous n'aurez jamais à revenir modifier ce lien.
@@ -48,6 +54,22 @@
     background: rgba(127, 127, 127, .045);
     font-family: inherit;
     line-height: 1.6;
+  }
+
+  .clora-gratuit {
+    display: inline-block;
+    margin: 0 0 .75rem;
+    padding: .2rem .7rem;
+    border-radius: 999px;
+    background: rgba(36, 168, 144, .14);
+    color: var(--clora-vert);
+    font-size: .8125rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+  }
+  @media (prefers-color-scheme: dark) {
+    .clora-gratuit { color: var(--clora-accent); }
   }
 
   .clora-telechargement h2 {
@@ -119,9 +141,10 @@
 </style>
 
 <section class="clora-telechargement">
+  <p class="clora-gratuit">Gratuit</p>
   <h2>Télécharger Clora</h2>
-  <!-- Taille relevée sur la fabrication d'essai de la 1.11.0 : 128 995 933
-       octets, soit 123,0 Mo. À réviser si une version future change nettement
+  <!-- Taille relevée sur l'installateur publié de la 1.13.1 : 128 667 008
+       octets, soit 122,7 Mo. À réviser si une version future change nettement
        de poids. -->
   <p class="clora-version">
     Version 1.13.1, Windows 10 et 11 (64&nbsp;bits), 123&nbsp;Mo
@@ -136,6 +159,11 @@
     </svg>
     Télécharger pour Windows
   </a>
+
+  <p>
+    <strong>Gratuit, sans abonnement et sans limite de durée.</strong> Aucune
+    carte de crédit, aucun compte à créer chez nous.
+  </p>
 
   <p>
     Un seul fichier. Double-cliquez&nbsp;: Clora s'installe sans poser de
@@ -154,8 +182,9 @@
   <p class="clora-confidentialite">
     Vos factures, vos clients et vos écritures restent sur votre ordinateur,
     dans un fichier que vous pouvez copier ou emporter. Clora ne les envoie
-    nulle part. Sa seule connexion sortante sert à vérifier s'il existe une
-    version plus récente, et elle se coupe depuis les Paramètres.
+    nulle part. Hors des courriels et des paiements en ligne que vous
+    configurez vous-même, sa seule connexion sortante sert à vérifier s'il
+    existe une version plus récente, et elle se coupe depuis les Paramètres.
   </p>
 </section>
 <!-- ==================== À COPIER : FIN ==================== -->
